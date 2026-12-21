@@ -15,6 +15,8 @@ urlpatterns = [
     path('api/trips/', include('apps.rides.trip_urls')),
     path("api/", include("apps.accounts.avatar_urls")),
     path("api/dispatch/", include("apps.rides.dispatch_urls")),
+    path("api/bidding/", include("apps.rides.bidding_urls")),
+    path("api/ops/", include("apps.ops.urls")),
     path("api/driver-discovery/", include("apps.rides.discovery_urls")),
     path("api/ride-management/", include("apps.rides.manage_urls")),
     path("admin/", admin.site.urls),

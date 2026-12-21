@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#16824a" name="theme-color"/><title>Schedule a ride | MoveGo</title><link href="../css/schedule.css" rel="stylesheet"/><script defer="" src="../js/schedule.js"></script><link rel="stylesheet" href="../css/movego-design.css?v=2"></head>
+<body><main class="app"><header class="top"><a aria-label="Back" class="back" href="home.html">←</a><h1>Schedule a ride</h1></header>
+
+<section class="intro"><h2>Book ahead</h2><p>Schedule a ride for later — for example tomorrow at 4:00am to the airport. A driver can claim it ahead of time, and we activate it near your pickup time.</p></section>
+<section class="card"><form id="schedule-form">
+<label for="pickup">Pickup</label><input id="pickup" maxlength="255" placeholder="Where should we pick you up?" required=""/>
+<label for="destination">Destination</label><input id="destination" maxlength="255" placeholder="Where are you going?" required=""/>
+<label for="when-input">Date &amp; time</label><input id="when-input" type="datetime-local" required=""/>
+<label for="category">Ride category</label>
+<select id="category"><option>Ride</option><option>Comfort</option><option>One Click</option><option>Couriers</option><option>Keke</option></select>
+<fieldset><legend><strong>Fare</strong></legend>
+<label><input checked="" name="fare-mode" type="radio" value="fixed"/> Fixed fare — locked estimate from the MoveGo tariff</label>
+<label><input name="fare-mode" type="radio" value="bidding"/> Offer your price — bidding opens when the ride activates</label>
+<label for="offer">Your offer (₦, offer-your-price only)</label>
+<input id="offer" inputmode="numeric" min="100" placeholder="e.g. 4500" type="number"/>
+</fieldset>
+<button class="primary" type="submit">Schedule ride</button>
+<p aria-live="polite" class="feedback" id="form-message" role="status"></p>
+</form></section>
+<h2>My scheduled rides</h2>
+<div aria-live="polite" id="scheduled-list"><div class="empty">Loading…</div></div>
+</main><script defer src="../js/movego-design.js?v=2"></script></body></html>

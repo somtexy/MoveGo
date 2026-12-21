@@ -20,11 +20,13 @@ ALLOWED_HOSTS = [
     if h.strip()
 ]
 INSTALLED_APPS = [
+    "corsheaders",
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
-    "rest_framework", "apps.accounts", "apps.rides", "apps.drivers",
+    "rest_framework", "apps.accounts", "apps.rides", "apps.drivers", "apps.ops",
 ]
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware", "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware", "django.contrib.messages.middleware.MessageMiddleware",
@@ -80,3 +82,17 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 SESSION_COOKIE_AGE = 2592000
 
 SESSION_SAVE_EVERY_REQUEST = True
+
+# Push notifications (FCM). Set FCM_SERVER_KEY in the environment to enable;
+# without it, in-app notifications still work and push is honestly reported off.
+FCM_SERVER_KEY = os.environ.get("FCM_SERVER_KEY", "")
+
+# --- Android app (Capacitor) cross-origin access ---
+CORS_ALLOWED_ORIGINS = ["https://localhost", "capacitor://localhost"]
+CORS_ALLOW_CREDENTIALS = True
+CSRF_TRUSTED_ORIGINS = ["https://localhost", "capacitor://localhost",
+                        "https://movego-7n7u.onrender.com"]
+SESSION_COOKIE_SAMESITE = "None"
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SAMESITE = "None"
+CSRF_COOKIE_SECURE = True

@@ -30,6 +30,19 @@ class Ride(models.Model):
     # These are backend-controlled snapshots; no fare is guessed or set by browser yet.
     estimated_fare_kobo = models.PositiveBigIntegerField(null=True, blank=True)
     final_fare_kobo = models.PositiveBigIntegerField(null=True, blank=True)
+    # inDrive-style bidding (server-owned; browser prices are only proposals
+    # validated against the floor/cap in bidding_api before storage).
+    class Bidding(models.TextChoices):
+        NONE = "none", "No bidding"
+        OPEN = "open", "Bidding open"
+        CLOSED = "closed", "Price agreed"
+        CANCELLED = "cancelled", "Bidding cancelled"
+        EXPIRED = "expired", "Bidding expired"
+    passenger_offer_kobo = models.PositiveBigIntegerField(null=True, blank=True)
+    agreed_fare_kobo = models.PositiveBigIntegerField(null=True, blank=True)
+    bidding_status = models.CharField(max_length=12, choices=Bidding.choices, default=Bidding.NONE, db_index=True)
+    bidding_expires_at = models.DateTimeField(null=True, blank=True)
+    agreed_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -47,3 +60,4 @@ from .offer_models import RideOffer
 
 # Register Step 44 payment model with Django
 from .payment_models import RidePayment
+from .bid_models import RideBid

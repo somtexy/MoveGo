@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#16824a" name="theme-color"/><title>Earnings | MoveGo</title><link href="../css/schedule.css" rel="stylesheet"/><script defer="" src="../js/driver-earnings.js"></script><link rel="stylesheet" href="../css/movego-design.css?v=2"></head>
+<body><main class="app"><header class="top"><a aria-label="Back" class="back" href="home.html">←</a><h1>Earnings</h1></header>
+
+<section class="intro"><h2>Your wallet</h2><p>Online-trip earnings land here after MoveGo commission. On cash trips you keep the cash and the commission owed shows as a negative balance (debt) until it is covered.</p></section>
+<section class="card"><p class="muted">Wallet balance</p><div class="big" id="balance">—</div>
+<p class="feedback" id="balance-note"></p>
+<div class="row"><span>Minimum payout</span><strong id="min-payout">—</strong></div></section>
+<section class="card"><h2>Request payout</h2><form id="payout-form">
+<label for="payout-amount">Amount (₦)</label><input id="payout-amount" inputmode="numeric" min="1" placeholder="e.g. 10000" type="number"/>
+<button class="primary" type="submit">Request payout to my bank</button>
+<p aria-live="polite" class="feedback" id="payout-message" role="status"></p></form>
+<h3>Your payout requests</h3><div id="payouts-list"><div class="empty">Loading…</div></div></section>
+<section class="card"><h2>Bank details</h2><form id="bank-form">
+<label for="bank-name">Bank name</label><input id="bank-name" maxlength="80" placeholder="e.g. GTBank"/>
+<label for="bank-account-number">Account number</label><input id="bank-account-number" inputmode="numeric" maxlength="20" placeholder="10-digit account number"/>
+<label for="bank-account-name">Account name</label><input id="bank-account-name" maxlength="120" placeholder="Name on the account"/>
+<button class="primary" type="submit">Save bank details</button>
+<p aria-live="polite" class="feedback" id="bank-message" role="status"></p></form></section>
+<section class="card"><h2>Ledger</h2><div id="ledger-list"><div class="empty">Loading…</div></div></section>
+</main><script defer src="../js/movego-design.js?v=2"></script></body></html>

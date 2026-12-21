@@ -1,12 +1,42 @@
-(() => { 'use strict';
-const KEY='movego_demo_notifications_v1';const $=id=>document.getElementById(id);let filter='all';let records=[];
-try{const loaded=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(loaded))records=loaded.filter(n=>n&&typeof n.id==='string'&&typeof n.title==='string'&&['ride','payment','account'].includes(n.type));}catch(_){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(records));return true;}catch(_){$('message').textContent='Browser storage is unavailable; changes may not persist.';return false;}}
-function render(){const unread=records.filter(n=>!n.read).length;$('counter').textContent=`${unread} unread · ${records.length} demo notification${records.length===1?'':'s'}`;const view=records.filter(n=>filter==='all'||n.type===filter);$('notifications').replaceChildren();$('mark-all').disabled=!unread;if(!view.length){const e=document.createElement('div');e.className='empty';const icon=document.createElement('span');icon.className='emoji';icon.textContent='🔔';const title=document.createElement('strong');title.textContent=records.length?'No notifications in this category':'No notifications yet';const desc=document.createElement('p');desc.textContent=records.length?'Choose another filter to view sample updates.':'When Django is connected, real ride and account updates will appear here.';e.append(icon,title,desc);$('notifications').append(e);return;}
-for(const n of view){const card=document.createElement('article');card.className='notification'+(n.read?'':' unread');const icon=document.createElement('span');icon.className='notif-icon';icon.textContent=n.type==='ride'?'🚗':n.type==='payment'?'💳':'👤';const content=document.createElement('div');content.className='notif-content';const title=document.createElement('h2');title.textContent=n.title;const body=document.createElement('p');body.textContent=n.body;const date=document.createElement('small');date.textContent=new Date(n.createdAt).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});content.append(title,body,date);if(!n.read){const mark=document.createElement('button');mark.type='button';mark.textContent='Mark as read';mark.addEventListener('click',()=>{n.read=true;persist();render();});content.append(mark);}card.append(icon,content);if(!n.read){const dot=document.createElement('span');dot.className='unread-dot';dot.setAttribute('aria-label','Unread');card.append(dot);}$('notifications').append(card);}}
-document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});render();}));
-$('mark-all').addEventListener('click',()=>{records.forEach(n=>n.read=true);persist();render();$('message').textContent='Demo notifications marked as read.';});
-$('load-demo').addEventListener('click',()=>{const now=Date.now();records=[{id:'sample-ride',type:'ride',title:'Driver arriving (sample)',body:'This is a sample ride-status notification, not a real assigned driver.',createdAt:new Date(now-600000).toISOString(),read:false},{id:'sample-payment',type:'payment',title:'Payment summary (sample)',body:'A demonstration payment update. No payment was processed.',createdAt:new Date(now-3600000).toISOString(),read:false},{id:'sample-account',type:'account',title:'Welcome to MoveGo (sample)',body:'You can manage your account preferences from Settings.',createdAt:new Date(now-86400000).toISOString(),read:true}];persist();render();$('message').textContent='Sample notifications loaded for UI testing.';});
-$('clear-demo').addEventListener('click',()=>{records=[];persist();render();$('message').textContent='Demo notifications cleared.';});
-let theme='light';try{theme=localStorage.getItem('movego_app_theme')==='dark'?'dark':'light';}catch(_){}document.documentElement.dataset.theme=theme;render();
+(() => { "use strict";
+/* Real notifications: GET /api/ops/notifications/, POST .../read/. */
+const $=id=>document.getElementById(id);let filter="all",records=[];
+
+async function csrf(){const r=await fetch("/api/auth/csrf/",{credentials:"same-origin"});if(!r.ok)throw new Error("Could not load security token.");return (await r.json()).csrfToken;}
+async function api(path,options={}){const headers={Accept:"application/json"};if(options.body)headers["Content-Type"]="application/json";if((options.method||"GET")!=="GET")headers["X-CSRFToken"]=await csrf();const r=await fetch(path,{credentials:"same-origin",cache:"no-store",...options,headers});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||`Request failed (${r.status})`);return data;}
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined&&txt!==null)n.textContent=txt;return n;};
+const money=k=>Number.isFinite(k)?new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN"}).format(k/100):"—";
+const when=v=>v?new Date(v).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"}):"—";
+const listOf=(d,...keys)=>{for(const k of keys)if(Array.isArray(d&&d[k]))return d[k];return Array.isArray(d)?d:[];};
+
+const isRead=n=>Boolean(n.read_at||n.read);
+function bucket(n){const k=String(n.kind||n.type||"").toLowerCase();if(/pay|payout|wallet|fare/.test(k))return "payment";if(/ride|trip|driver|scheduled|sos|safety/.test(k))return "ride";return "account";}
+function render(){const unread=records.filter(n=>!isRead(n)).length;
+ $("counter").textContent=`${unread} unread · ${records.length} notification${records.length===1?"":"s"}`;$("mark-all").disabled=!unread;
+ const view=records.filter(n=>filter==="all"||bucket(n)===filter);$("notifications").replaceChildren();
+ if(!view.length){const e=el("div","empty");const icon=el("span","emoji","🔔");
+  e.append(icon,el("strong",null,records.length?"No notifications in this category":"No notifications yet"),
+   el("p",null,records.length?"Choose another filter.":"Trip, payment and account updates will appear here."));
+  $("notifications").append(e);return;}
+ for(const n of view){const card=el("article","notification"+(isRead(n)?"":" unread"));
+  const icon=el("span","notif-icon",bucket(n)==="ride"?"🚗":bucket(n)==="payment"?"💳":"👤");
+  const content=el("div","notif-content");
+  content.append(el("h2",null,n.title||"Update"),el("p",null,n.body||""),el("small",null,when(n.created_at)));
+  if(!isRead(n)){const mark=el("button",null,"Mark as read");mark.type="button";
+   mark.addEventListener("click",async()=>{mark.disabled=true;
+    try{await api("/api/ops/notifications/read/",{method:"POST",body:JSON.stringify({ids:[n.id],id:n.id})});
+     n.read_at=new Date().toISOString();render();}
+    catch(e){$("message").textContent=e.message;mark.disabled=false;}});content.append(mark);}
+  card.append(icon,content);
+  if(!isRead(n)){const dot=el("span","unread-dot");dot.setAttribute("aria-label","Unread");card.append(dot);}
+  $("notifications").append(card);}}
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;
+ document.querySelectorAll("[data-filter]").forEach(x=>{const a=x===b;x.classList.toggle("active",a);x.setAttribute("aria-pressed",String(a));});render();}));
+$("mark-all").addEventListener("click",async()=>{const ids=records.filter(n=>!isRead(n)).map(n=>n.id);if(!ids.length)return;$("mark-all").disabled=true;
+ try{await api("/api/ops/notifications/read/",{method:"POST",body:JSON.stringify({ids,all:true})});
+  records.forEach(n=>{n.read_at=n.read_at||new Date().toISOString();});$("message").textContent="All notifications marked as read.";}
+ catch(e){$("message").textContent=e.message;}render();});
+(async()=>{$("counter").textContent="Loading…";
+ try{const data=await api("/api/ops/notifications/");records=listOf(data,"notifications","results","items");}
+ catch(e){$("message").textContent=e.message;}render();})();
 })();

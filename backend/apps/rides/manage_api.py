@@ -6,6 +6,8 @@ from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_GET, require_POST
 from apps.accounts.models import RiderProfile
 from .models import Ride
+from .bid_models import RideBid
+from django.utils import timezone
 
 CANCELLABLE = (Ride.Status.REQUESTED, Ride.Status.SEARCHING)
 ACTIVE = (Ride.Status.REQUESTED, Ride.Status.SEARCHING, Ride.Status.ASSIGNED,
@@ -62,7 +64,11 @@ def cancel_request(request, ride_id):
             return JsonResponse({'error': 'This trip can no longer be cancelled here.'}, status=409)
         # Conditional update also prevents overwriting a concurrent status transition.
         changed = Ride.objects.filter(pk=ride.pk, passenger_id=request.user.pk,
-                                      driver__isnull=True, status__in=CANCELLABLE).update(status=Ride.Status.CANCELLED)
+                                      driver__isnull=True, status__in=CANCELLABLE).update(
+                                      status=Ride.Status.CANCELLED, bidding_status=Ride.Bidding.CANCELLED)
+        if changed:
+            RideBid.objects.filter(ride_id=ride.pk, status=RideBid.Status.PENDING).update(
+                status=RideBid.Status.CANCELLED, responded_at=timezone.now())
         if not changed:
             return JsonResponse({'error': 'Ride status changed. Please refresh.'}, status=409)
         ride.refresh_from_db()

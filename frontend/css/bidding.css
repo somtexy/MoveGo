@@ -1,0 +1,10 @@
+.bidding-panel{margin:16px auto;padding:18px;border-radius:16px;border:1px solid #d0d5dd;max-width:550px}
+.bidding-panel h2{margin:0 0 8px}
+.bid-offer-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.bid-offer-row input{flex:1;min-width:140px;padding:12px;border:1px solid #d0d5dd;border-radius:10px;font-size:16px}
+.bid-offer-row button,.bid-counter button{padding:12px 16px;border-radius:10px;background:#176b51;color:#fff;border:0;cursor:pointer}
+.bid-offer-row button[disabled],.bid-counter button[disabled]{opacity:.5;cursor:default}
+.bid-offer-row [data-cancel]{background:#fff;color:#b42318;border:1px solid #b42318}
+.bid-counter{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border:1px solid #eaecf0;border-radius:12px;margin:8px 0;text-align:left}
+.bid-actions{display:flex;flex-direction:column;gap:6px}
+.bid-actions input{width:110px;padding:10px;border:1px solid #d0d5dd;border-radius:10px}

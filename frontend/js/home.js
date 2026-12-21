@@ -14,6 +14,7 @@ $('menu-btn').addEventListener('click', () => showPanel('drawer','drawer-backdro
 $('drawer-close').addEventListener('click', () => showPanel('drawer','drawer-backdrop',false));
 $('drawer-backdrop').addEventListener('click', () => showPanel('drawer','drawer-backdrop',false));
 $('alerts-btn').addEventListener('click', () => { window.location.href='notifications.html'; });
+document.querySelector('[data-schedule]')?.addEventListener('click', () => { window.location.href='schedule.html'; });
 document.querySelector('[data-notifications]')?.addEventListener('click', () => { window.location.href='notifications.html'; });
 try { const list=JSON.parse(localStorage.getItem('movego_demo_notifications_v1')||'[]'); const unread=Array.isArray(list)&&list.some(n=>!n.read); const dot=$('notice-dot'); if(dot) dot.hidden=!unread; }catch(_){ const dot=$('notice-dot'); if(dot) dot.hidden=true; }
 document.querySelectorAll('[data-demo]').forEach(button => button.addEventListener('click', () => { if (button.dataset.demo === 'Request history') { location.href = 'history.html'; return; } if (button.dataset.demo === 'Safety') { location.href = 'safety.html'; return; } if (button.dataset.demo === 'Help' || button.dataset.demo === 'Support') { location.href = 'help.html'; return; } toast(`${button.dataset.demo} is coming in a future step.`); }));

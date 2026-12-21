@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#16824a" name="theme-color"/><title>MoveGo Ops Console</title><link href="css/admin.css" rel="stylesheet"/><script defer="" src="js/admin.js"></script><link rel="stylesheet" href="css/movego-design.css?v=2"></head>
+<body><main class="app"><header class="top"><h1>MoveGo Ops Console</h1><span class="pill">Staff only</span></header>
+<p class="muted">Live operations: KYC, payouts, support, tariffs, SOS and platform config. Money amounts are server-owned (kobo shown as ₦).</p>
+<p aria-live="polite" class="feedback" id="message" role="status"></p>
+<div aria-label="Console sections" class="tabs" role="group" id="tabs">
+<button class="active" data-panel="overview" type="button">Overview</button>
+<button data-panel="rides" type="button">Rides</button>
+<button data-panel="drivers" type="button">Driver KYC</button>
+<button data-panel="payouts" type="button">Payouts</button>
+<button data-panel="support" type="button">Support</button>
+<button data-panel="tariffs" type="button">Tariffs &amp; config</button>
+<button data-panel="sos" type="button">SOS</button>
+<button data-panel="scheduled" type="button">Scheduled</button>
+</div>
+
+<section class="panel active" id="panel-overview"><div class="stats" id="stats"><div class="empty">Loading…</div></div>
+<div class="card"><h2>Rides by status</h2><div id="rides-by-status"></div></div></section>
+
+<section class="panel" id="panel-rides"><div class="card"><h2>Recent rides</h2>
+<label for="ride-status">Filter by status</label>
+<select id="ride-status"><option value="">All</option><option>requested</option><option>searching</option><option>assigned</option><option>arriving</option><option>arrived</option><option>started</option><option>completed</option><option>cancelled</option></select>
+<div class="scroll" id="rides-list"></div></div></section>
+
+<section class="panel" id="panel-drivers"><div class="card"><h2>Driver KYC queue</h2>
+<p class="muted">Document files stay in private storage and are never linked here — check them through the secure review process. NIN is masked.</p>
+<div class="scroll" id="drivers-list"></div></div></section>
+
+<section class="panel" id="panel-payouts"><div class="card"><h2>Payout requests</h2>
+<p class="muted">Approving debits the driver wallet immediately. Pay the bank transfer outside MoveGo, then approve — or approve only after paying.</p>
+<div class="scroll" id="payouts-list"></div></div></section>
+
+<section class="panel" id="panel-support"><div class="card"><h2>Support tickets</h2><div id="support-list"></div></div></section>
+
+<section class="panel" id="panel-tariffs"><div class="grid2">
+<div class="card"><h2>Tariffs (₦)</h2><div id="tariffs-list"></div>
+<form id="tariff-form"><h3>Add / update tariff</h3>
+<label for="t-category">Category</label><input id="t-category" maxlength="30" placeholder="Ride" required=""/>
+<label for="t-base">Base fare ₦</label><input id="t-base" min="0" step="1" type="number" required=""/>
+<label for="t-perkm">Per km ₦</label><input id="t-perkm" min="0" step="1" type="number" required=""/>
+<label for="t-permin">Per minute ₦</label><input id="t-permin" min="0" step="1" type="number" required=""/>
+<label for="t-min">Minimum fare ₦</label><input id="t-min" min="0" step="1" type="number" required=""/>
+<button class="primary" type="submit">Save tariff</button></form></div>
+<div class="card"><h2>Platform config</h2><form id="config-form">
+<label for="c-commission">Commission %</label><input id="c-commission" max="100" min="0" step="0.1" type="number"/>
+<label for="c-cancel-bps">Cancellation fee % of fare</label><input id="c-cancel-bps" max="100" min="0" step="0.1" type="number"/>
+<label for="c-cancel-cap">Cancellation fee cap ₦</label><input id="c-cancel-cap" min="0" step="1" type="number"/>
+<label for="c-cancel-window">Free cancellation window (seconds)</label><input id="c-cancel-window" min="0" step="1" type="number"/>
+<label for="c-noshow-wait">No-show wait (seconds)</label><input id="c-noshow-wait" min="0" step="1" type="number"/>
+<label for="c-noshow-fee">No-show fee ₦</label><input id="c-noshow-fee" min="0" step="1" type="number"/>
+<label for="c-sched-free">Scheduled free-cancel window (hours)</label><input id="c-sched-free" min="0" step="1" type="number"/>
+<label for="c-min-payout">Minimum payout ₦</label><input id="c-min-payout" min="0" step="1" type="number"/>
+<button class="primary" type="submit">Save config</button></form></div>
+</div></section>
+
+<section class="panel" id="panel-sos"><div class="card"><h2>SOS alerts</h2><div class="scroll" id="sos-list"></div></div></section>
+
+<section class="panel" id="panel-scheduled"><div class="card"><h2>Scheduled rides</h2><div class="scroll" id="scheduled-list"></div></div></section>
+</main><script defer src="js/movego-design.js?v=2"></script></body></html>

@@ -6,14 +6,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="../js/movego-back.js?v=option4-1" defer></script>
 <script src="../js/movego-cache-register.js?v=3b0fc2dee2ef3968" defer data-movego-image-cache="1"></script>
-</head>
+<link rel="stylesheet" href="../css/movego-design.css?v=2"></head>
 <body><main class="app"><header class="top"><a class="back" href="payment.html" aria-label="Back to payment">←</a><h1>Confirm your ride</h1><span class="tag">REQUEST RECORD</span></header>
 <section class="hero"><p class="eyebrow">ALMOST THERE</p><h2>Ready when you are.</h2><p>Review your route details before saving your request. Drivers are not yet available for dispatch.</p></section>
 <section class="summary" aria-label="Ride information"><div class="summary-top"><h3>Your journey</h3><span class="pill">Not a confirmed booking</span></div><div class="stop"><span class="point start"></span><div><small>Pickup</small><strong id="pickup">—</strong></div></div><div class="stop"><span class="point finish"></span><div><small>Destination</small><strong id="destination">—</strong></div></div><div class="summary-row"><span>Ride type</span><strong id="service">—</strong></div><div class="summary-row"><span>Payment</span><strong id="payment">—</strong></div><div class="summary-row fare"><span>Starter fare estimate</span><strong id="fare">—</strong></div></section>
 <div class="note"><strong>Dispatch is not available yet.</strong><p>Continuing stores a ride request in Django, including pickup and destination, but does not contact a driver or process payment. The starter tariff is not an approved commercial price.</p></div>
 <div class="actions"><p role="status" id="message" aria-live="polite"></p><button type="button" id="continue" disabled>Save ride request <span aria-hidden="true">→</span></button><a href="payment.html">Change payment method</a></div></main><script src="../js/ride-management.js?v=40" defer></script>
 <script src="../js/driver-discovery.js?v=41" defer></script>
-<section id="ride-offer-panel" style="margin:16px auto;padding:18px;border-radius:16px;border:1px solid #d0d5dd;max-width:550px"><h2>Find your driver</h2><p data-state>Checking booking…</p><button type="button" disabled style="padding:12px 18px;border-radius:10px;background:#176b51;color:white;border:0">Send ride offer</button></section><script src="../js/ride-offers.js?v=42" defer></script><script src="/app/js/trip-lifecycle.js?v=43" defer></script>
+<section id="bidding-panel" class="bidding-panel" aria-live="polite"><h2>Name your price</h2><p data-state>Checking booking…</p><div class="bid-offer-row"><input type="number" min="0" step="50" data-offer placeholder="Your offer ₦" aria-label="Your offer price in naira"><button type="button" data-open disabled>Offer price</button><button type="button" data-cancel disabled>Cancel bidding</button></div><div data-counters></div></section><link rel="stylesheet" href="../css/bidding.css"><script src="../js/bidding.js" defer></script><section id="ride-offer-panel" style="margin:16px auto;padding:18px;border-radius:16px;border:1px solid #d0d5dd;max-width:550px"><h2>Find your driver</h2><p data-state>Checking booking…</p><button type="button" disabled style="padding:12px 18px;border-radius:10px;background:#176b51;color:white;border:0">Send ride offer</button></section><script src="../js/ride-offers.js?v=42" defer></script><script src="/app/js/trip-lifecycle.js?v=43" defer></script>
 <script src="/app/js/payment-step44.js?v=44" defer></script>
 <script>
 if ("serviceWorker" in navigator) {
@@ -23,4 +23,4 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-</body></html>
+<script defer src="../js/movego-design.js?v=2"></script></body></html>

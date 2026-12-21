@@ -1,22 +1,25 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#ffffff" name="theme-color"/><title>Trip tracking preview | MoveGo</title><link href="../css/confirm-ride.css?v=13" rel="stylesheet"/><link href="../css/driver-assigned.css?v=13" rel="stylesheet"/><script defer="" src="../js/theme.js?v=13"></script><script defer="" src="../js/driver-assigned.js?v=13"></script><link href="../css/modern-icons.css?v=1" rel="stylesheet"/><script defer="" src="../js/modern-icons.js?v=1"></script><link rel="stylesheet" href="../css/movego-back.css?v=option4-1">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#ffffff" name="theme-color"/><title>Trip tracking | MoveGo</title><link href="../css/confirm-ride.css?v=13" rel="stylesheet"/><link href="../css/driver-assigned.css?v=13" rel="stylesheet"/><script defer="" src="../js/theme.js?v=13"></script><script defer="" src="../js/driver-assigned.js?v=14"></script><link href="../css/modern-icons.css?v=1" rel="stylesheet"/><script defer="" src="../js/modern-icons.js?v=1"></script><link rel="stylesheet" href="../css/movego-back.css?v=option4-1">
 <link rel="manifest" href="/app/passenger/manifest.json">
 <meta name="theme-color" content="#16824a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="../js/movego-back.js?v=option4-1" defer></script>
 <script src="../js/movego-cache-register.js?v=3b0fc2dee2ef3968" defer data-movego-image-cache="1"></script>
-</head>
-<body><main class="app"><header class="top"><a aria-label="Back to driver search" class="back" href="driver-search.html"><svg aria-hidden="true" class="movego-back-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></a><h1>Trip tracking</h1><span class="tag">DEMO</span></header>
-<section aria-label="Illustrative map" class="track-map"><div class="map-label">MAP PREVIEW · NOT LIVE GPS</div><div class="route-line"></div><span aria-label="Pickup" class="map-dot start-pin">●</span><span aria-label="Destination" class="map-dot finish-pin">◆</span><span aria-hidden="true" class="car-pin">🚘</span><div class="map-caption">Route and driver position are illustrative.</div></section>
-<section class="driver-sheet"><div aria-hidden="true" class="handle"></div><p class="eyebrow">DRIVER-ASSIGNED SCREEN PREVIEW</p><div class="state-row"><div><h2 id="stage-title">Driver assigned</h2><p aria-live="polite" id="stage-description" role="status">A sample driver card and simulated trip status.</p></div><span class="status-icon">🚗</span></div>
-<div class="driver-card"><div aria-hidden="true" class="avatar">D</div><div class="driver-details"><strong>Demo Driver</strong><span>Sample profile · Not a real person</span><span>★ — No live rating</span></div><span class="verify-label">SAMPLE</span></div>
-<div class="vehicle-row"><div><small>Vehicle</small><strong>Sample Sedan</strong></div><div><small>Plate number</small><strong>DEMO-001</strong></div></div>
+<link rel="stylesheet" href="../css/movego-design.css?v=2"></head>
+<body><main class="app"><header class="top"><a aria-label="Back to driver search" class="back" href="driver-search.html"><svg aria-hidden="true" class="movego-back-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></a><h1>Trip tracking</h1></header>
+<section aria-label="Trip route illustration" class="track-map"><div class="map-label">YOUR TRIP</div><div class="route-line"></div><span aria-label="Pickup" class="map-dot start-pin">●</span><span aria-label="Destination" class="map-dot finish-pin">◆</span><span aria-hidden="true" class="car-pin">🚘</span><div class="map-caption">Status below updates live from MoveGo.</div></section>
+<section class="driver-sheet"><div aria-hidden="true" class="handle"></div><p class="eyebrow">YOUR DRIVER</p><div class="state-row"><div><h2 id="stage-title">Loading your trip…</h2><p aria-live="polite" id="stage-description" role="status">Checking trip status.</p></div><span class="status-icon">🚗</span></div>
+<div class="driver-card"><div aria-hidden="true" class="avatar" id="driver-avatar">D</div><div class="driver-details"><strong id="driver-name">Driver details loading…</strong><span id="driver-meta">They will appear here once assigned.</span><span id="driver-rating">★ —</span></div><span class="verify-label">VERIFIED</span></div>
+<div class="vehicle-row"><div><small>Vehicle</small><strong id="vehicle">—</strong></div><div><small>Plate number</small><strong id="plate">—</strong></div><div><small>Pickup PIN</small><strong id="pickup-pin">—</strong></div></div>
 <div class="mini-summary"><p><span>Pickup</span><strong id="pickup">—</strong></p><p><span>Destination</span><strong id="destination">—</strong></p><p><span>Service</span><strong id="service">—</strong></p><p><span>Payment</span><strong id="payment">—</strong></p></div>
 <div aria-label="Trip progress" class="progress"><div class="progress-track" id="progress-track"></div><div class="progress-steps" id="progress-steps"></div></div>
-<div class="note"><strong>Simulation only</strong><p>Use Next demo stage to preview the interface. No driver is assigned, no GPS is tracking, no messages are sent, and no booking or charge occurs.</p></div>
-<div class="actions"><button id="next-stage" type="button">Next demo stage →</button><button class="secondary-btn" id="reset-stage" type="button">Restart simulation</button><a href="home.html">Back to passenger home</a></div></section></main>
+<div class="note"><strong>Stay safe</strong><p>Check the plate number before entering, and give your pickup PIN only to your driver. SOS alerts MoveGo ops — in an emergency also contact emergency services directly.</p></div>
+<section id="chat-section" style="margin:0 20px 14px"><h3>Chat with your driver</h3><div id="chat-messages"></div>
+<form id="chat-form" style="display:flex;gap:8px;margin-top:10px"><input id="chat-input" maxlength="1000" placeholder="Message your driver…" style="flex:1;padding:12px;border:1px solid var(--line,#ddd);border-radius:12px;background:transparent;color:inherit"/><button type="submit">Send</button></form></section>
+<p aria-live="polite" id="trip-message" role="status" style="margin:0 20px;overflow-wrap:anywhere"></p>
+<div class="actions"><button id="share-trip" type="button">Share trip</button><button class="secondary-btn" id="sos-trip" type="button">SOS</button><button class="secondary-btn" id="cancel-trip" type="button">Cancel trip</button><a href="home.html">Back to passenger home</a></div></section></main>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -25,4 +28,4 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-</body></html>
+<script defer src="../js/movego-design.js?v=2"></script></body></html>

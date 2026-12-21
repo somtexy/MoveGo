@@ -1,0 +1,103 @@
+/* MoveGo design system v2 — relaxed premium layer, loaded last on every screen.
+   Tokens + polish only; layout/functionality untouched. */
+:root{
+  --mg-green:#0a8a5c;--mg-green-deep:#066e49;--mg-green-soft:#e4f4ec;
+  --mg-ink:#16281f;--mg-muted:#63756a;--mg-line:#e3ece5;--mg-card:#ffffff;
+  --mg-bg:#f4f8f5;--mg-amber:#e6a52a;--mg-danger:#c0392b;
+  --mg-r:18px;--mg-r-lg:24px;--mg-r-sm:12px;
+  --mg-shadow:0 2px 10px rgba(18,53,34,.06),0 12px 32px rgba(18,53,34,.07);
+  --mg-shadow-lift:0 6px 18px rgba(18,53,34,.10),0 20px 44px rgba(18,53,34,.12);
+  --mg-ease:cubic-bezier(.22,.9,.3,1);--mg-dur:.32s;
+  --green:var(--mg-green);--ink:var(--mg-ink);--muted:var(--mg-muted);
+  --line:var(--mg-line);--card:var(--mg-card);--bg:#fffdf8;--cream:#fffdf8;
+}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;line-height:1.55}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
+button,input,select,textarea{font:inherit}
+::selection{background:#bfe9d4}
+:focus-visible{outline:3px solid rgba(10,138,92,.45);outline-offset:2px;border-radius:8px}
+/* page entrance */
+@keyframes mg-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.app,.shell,main{animation:mg-rise .45s var(--mg-ease) both}
+/* cards & panels */
+.panel,.card,.feature,.place,.notification,.history-item,.detail,.form-panel,.form-section,
+.faq details,.requests article,.contacts,.summary,.hero,.empty,.admin-panel,.tier,
+[class$="-card"],[class*="-card "]{
+  border-radius:var(--mg-r);box-shadow:var(--mg-shadow);
+  transition:transform var(--mg-dur) var(--mg-ease),box-shadow var(--mg-dur) var(--mg-ease)}
+.panel:hover,.feature:hover,.place:hover,.history-item:hover,.notification:hover{
+  transform:translateY(-2px);box-shadow:var(--mg-shadow-lift)}
+.empty{border:1.5px dashed var(--mg-line);background:linear-gradient(180deg,#fbfdfb,#f2f8f4);
+  border-radius:var(--mg-r-lg);padding:36px 20px;text-align:center;color:var(--mg-muted)}
+/* buttons */
+button,.primary,.secondary,.cta{transition:transform .18s var(--mg-ease),box-shadow .25s var(--mg-ease),
+  background .25s var(--mg-ease),opacity .2s}
+button:active,.primary:active,.secondary:active{transform:scale(.975)}
+.primary,button.primary{background:linear-gradient(135deg,var(--mg-green),var(--mg-green-deep));
+  color:#fff;border:0;border-radius:14px;box-shadow:0 8px 20px rgba(10,138,92,.28);font-weight:750}
+.primary:hover{box-shadow:0 12px 26px rgba(10,138,92,.36)}
+button:disabled{opacity:.55;box-shadow:none}
+/* inputs */
+input,select,textarea{border-radius:var(--mg-r-sm);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--mg-green);
+  box-shadow:0 0 0 4px rgba(10,138,92,.14)}
+/* chips, tags, pills */
+.tag,.pill,.badge{border-radius:999px;font-weight:750;letter-spacing:.4px}
+/* skeleton shimmer (used by movego-design.js on loading states) */
+.mg-skeleton{position:relative;overflow:hidden;background:#e8f0ea;border-radius:var(--mg-r-sm);
+  min-height:18px;color:transparent!important}
+.mg-skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
+  animation:mg-shimmer 1.4s infinite}
+@keyframes mg-shimmer{to{transform:translateX(100%)}}
+/* toast / feedback slide-in */
+.toast,.feedback,.message,.notice{animation:mg-rise .35s var(--mg-ease) both}
+/* thin scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#b9cfc0 transparent}
+*::-webkit-scrollbar{width:6px;height:6px}
+*::-webkit-scrollbar-thumb{background:#b9cfc0;border-radius:99px}
+/* map pins */
+.mg-pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 6px;
+  transform:rotate(-45deg);box-shadow:0 6px 16px rgba(18,53,34,.35);border:2.5px solid #fff}
+.mg-pin span{transform:rotate(45deg);color:#fff;font:800 14px system-ui}
+.mg-pin.pickup{background:var(--mg-green)}.mg-pin.dest{background:var(--mg-amber)}
+.mg-driver{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:#fff;
+  box-shadow:0 8px 22px rgba(18,53,34,.30);border:1px solid var(--mg-line);color:var(--mg-green-deep)}
+.mg-driver svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.9;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.leaflet-container{font:inherit;background:#e9f0ea}
+.leaflet-control-zoom{border:0!important;box-shadow:var(--mg-shadow)!important;border-radius:12px!important;overflow:hidden}
+.leaflet-control-zoom a{border:0!important;color:var(--mg-green-deep)!important;width:36px!important;height:36px!important;line-height:36px!important}
+.leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.82)!important;
+  backdrop-filter:blur(6px);border-radius:8px 0 0 0;padding:2px 6px}
+.leaflet-popup-content-wrapper{border-radius:14px;box-shadow:var(--mg-shadow-lift)}
+/* dark mode — proper surfaces everywhere */
+html[data-theme="dark"]{color-scheme:dark;--mg-ink:#eef7f1;--mg-muted:#a9bdb0;--mg-line:#2c4236;
+  --mg-card:#17251d;--mg-bg:#0b130e;--mg-green:#2fce8f;--mg-green-deep:#17a873;--mg-green-soft:#173b2a;
+  --ink:#eef7f1;--muted:#a9bdb0;--line:#2c4236;--card:#17251d;--bg:#101915;--cream:#101915;--green:#2fce8f}
+html[data-theme="dark"] body{background:#070d09;color:var(--mg-ink)}
+html[data-theme="dark"] .app,html[data-theme="dark"] .shell{background:#101915;color:var(--mg-ink)}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .card,html[data-theme="dark"] .feature,
+html[data-theme="dark"] .place,html[data-theme="dark"] .notification,html[data-theme="dark"] .history-item,
+html[data-theme="dark"] .detail,html[data-theme="dark"] .form-panel,html[data-theme="dark"] .form-section,
+html[data-theme="dark"] .faq details,html[data-theme="dark"] .requests article,html[data-theme="dark"] .contacts,
+html[data-theme="dark"] [class$="-card"],html[data-theme="dark"] [class*="-card "]{
+  background:#17251d!important;color:var(--mg-ink);border-color:#2c4236}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,
+html[data-theme="dark"] strong{color:#f2faf4}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
+  background:#101c14;color:#eef7f1;border-color:#35503f}
+html[data-theme="dark"] .empty{background:linear-gradient(180deg,#131f17,#0f1a12);border-color:#2c4236}
+html[data-theme="dark"] .mg-skeleton{background:#1d2f24}
+html[data-theme="dark"] .mg-skeleton::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent)}
+html[data-theme="dark"] .leaflet-container{background:#0d1510}
+html[data-theme="dark"] .leaflet-control-zoom a{background:#17251d!important;color:#cdeeda!important}
+html[data-theme="dark"] .leaflet-control-attribution{background:rgba(16,25,21,.85)!important;color:#9db8a7}
+html[data-theme="dark"] .leaflet-control-attribution a{color:#7fd6ab}
+html[data-theme="dark"] .mg-driver{background:#17251d;border-color:#2c4236;color:#7fd6ab}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
