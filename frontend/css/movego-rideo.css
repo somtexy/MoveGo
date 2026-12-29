@@ -1,0 +1,104 @@
+/* MoveGo Rideo-style first-6-screens redesign — design only.
+   Green map-pattern background generated as inline SVG streets (original pattern). */
+:root{--mg-green:#12a150;--mg-green2:#0b8a43;--mg-ink:#123524;--mg-card:#fff;--mg-shadow:0 18px 45px rgba(4,60,32,.28)}
+.mg-mapbg{background-color:var(--mg-green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%230d8f47' stroke-width='14'%3E%3Cpath d='M-20 70 L380 30M-20 190 L380 240M-20 320 L380 285M60 -20 L110 380M185 -20 L160 380M300 -20 L335 380'/%3E%3C/g%3E%3Cg fill='none' stroke='%2317b45c' stroke-width='5'%3E%3Cpath d='M-20 125 L380 150M-20 255 L380 205M125 -20 L245 380M250 -20 L70 380'/%3E%3C/g%3E%3Cg fill='%230b7a3c' opacity='.55'%3E%3Crect x='28' y='92' width='34' height='22' rx='4' transform='rotate(-8 45 103)'/%3E%3Crect x='215' y='58' width='38' height='24' rx='4' transform='rotate(10 234 70)'/%3E%3Crect x='150' y='265' width='36' height='22' rx='4' transform='rotate(-12 168 276)'/%3E%3Crect x='292' y='300' width='34' height='22' rx='4' transform='rotate(14 309 311)'/%3E%3C/g%3E%3C/svg%3E");background-size:360px 360px}
+/* 1 Splash / welcome */
+.welcome{position:relative;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:32px 24px calc(28px + env(safe-area-inset-bottom))}
+.welcome .welcome-video,.welcome .welcome-shade{display:none!important}
+.welcome .brand{display:flex;justify-content:center}
+.welcome .brand-logo-img{width:min(72vw,320px);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
+.welcome-actions{display:flex;flex-direction:column;gap:14px;width:min(100%,380px)}
+.welcome-actions .btn{border-radius:14px;padding:16px 20px;font-weight:700;font-size:17px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .15s}
+.welcome-actions .btn:active{transform:scale(.98)}
+.welcome-actions .btn-primary{background:#fff;color:var(--mg-green2);box-shadow:var(--mg-shadow)}
+.welcome-actions .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85)}
+.welcome-actions .arrow{width:20px;height:20px}
+/* 2 Login / onboarding white card on green */
+.app-screen{min-height:100dvh;padding:22px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.app-screen .app-header{display:flex;align-items:center;justify-content:space-between}
+.app-screen .movego-shared-logo{height:44px;width:auto}
+.app-screen .skip-button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700}
+.app-screen .carousel,.app-screen .actions{background:var(--mg-card);border-radius:22px;box-shadow:var(--mg-shadow);padding:22px 20px}
+.app-screen .intro h1{color:var(--mg-ink);letter-spacing:-.02em}
+.app-screen .intro h1 span{color:var(--mg-green)}
+.app-screen .intro p{color:#5b7264}
+.app-screen .hero{border-radius:16px;overflow:hidden}
+.app-screen .dots .dot{background:#cfe8d8}.app-screen .dots .dot.active{background:var(--mg-green)}
+.app-screen .actions{display:flex;flex-direction:column;gap:12px}
+.app-screen .action{border-radius:13px;padding:15px 16px;font-weight:700;font-size:16px;border:1.5px solid #dcebe1;background:#f4faf6;color:var(--mg-ink);display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .15s}
+.app-screen .action:active{transform:scale(.98)}
+.app-screen .action-phone{background:var(--mg-green);border-color:var(--mg-green);color:#fff;box-shadow:0 10px 24px rgba(11,138,67,.35)}
+.app-screen .terms{color:#7a9184;text-align:center;font-size:13px}.app-screen .terms a{color:var(--mg-green2);font-weight:700}
+/* 3 Phone entry + 4 OTP white cards */
+.phone-screen,.verify-screen{min-height:100dvh;padding:20px 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.phone-screen .topbar,.verify-screen .topbar{display:flex;align-items:center;min-height:48px}
+.phone-screen .back,.verify-screen .back{background:rgba(255,255,255,.18);border:0;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;color:#fff}
+.phone-screen .intro,.verify-screen .content{background:var(--mg-card);border-radius:22px;box-shadow:var(--mg-shadow);padding:26px 22px;margin-top:9vh}
+.phone-screen .intro h1,.verify-screen .content h1{color:var(--mg-ink);letter-spacing:-.02em;margin-top:0}
+.phone-screen .intro p,.verify-screen .subheading{color:#5b7264}
+.phone-screen .number-field{display:flex;align-items:center;gap:10px;background:#f2f8f4;border:1.5px solid #dcebe1;border-radius:13px;padding:6px 14px;margin:18px 0 10px}
+.phone-screen .number-field input{border:0;background:transparent;outline:0;font-size:18px;font-weight:600;color:var(--mg-ink);width:100%;padding:12px 0}
+.phone-screen .help{color:#7a9184;font-size:13px}
+.phone-screen .next,.verify-screen .verify-btn{background:var(--mg-green);color:#fff;border:0;border-radius:13px;padding:16px;font-weight:800;font-size:17px;width:100%;margin-top:18px;box-shadow:0 10px 24px rgba(11,138,67,.35);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.phone-screen .next:active,.verify-screen .verify-btn:active{transform:scale(.98)}
+.phone-screen .city-art,.verify-screen .bottom-art{display:none!important}
+.verify-screen .code-boxes{display:flex;gap:9px;justify-content:space-between;margin:20px 0 6px}
+.verify-screen .digit{width:100%;aspect-ratio:.82;text-align:center;font-size:24px;font-weight:800;color:var(--mg-ink);background:#f2f8f4;border:1.5px solid #dcebe1;border-radius:13px;outline:0}
+.verify-screen .digit:focus{border-color:var(--mg-green);background:#fff;box-shadow:0 0 0 4px rgba(18,161,80,.15)}
+.verify-screen .resend-btn{background:none;border:0;color:var(--mg-green2);font-weight:800;padding:12px;cursor:pointer}
+.verify-screen .feedback{color:#b3261e;min-height:20px}
+.verify-screen .demo-disclaimer{color:#7a9184;font-size:13px}
+/* 5 Reset / passkey recovery pale green */
+.shell{min-height:100dvh;background:linear-gradient(180deg,#eef8f1,#dff2e6);padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+.shell .content{background:#fff;border-radius:22px;box-shadow:0 16px 40px rgba(4,60,32,.14);padding:26px 22px;margin-top:6vh;color:var(--mg-ink)}
+.shell .lead{color:#5b7264}
+.shell button,.shell .quiet{border-radius:13px}
+.shell .content button:not(.quiet):not(.skip):not(.back){background:var(--mg-green);color:#fff;border:0;padding:15px 18px;font-weight:800;width:100%;cursor:pointer}
+.shell input{background:#f2f8f4;border:1.5px solid #dcebe1;border-radius:13px;padding:14px;width:100%;outline:0;color:var(--mg-ink)}
+.shell input:focus{border-color:var(--mg-green)}
+/* 6 Home map */
+.app .bottom-sheet{background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -12px 38px rgba(4,60,32,.20);padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.app .destination{background:#f2f8f4;border:1.5px solid #e2efe6;border-radius:999px;padding:16px 20px;width:100%;display:flex;align-items:center;gap:12px;font-weight:700;color:var(--mg-ink);font-size:16px;cursor:pointer;box-shadow:0 8px 22px rgba(4,60,32,.10)}
+.app .destination svg{width:22px;height:22px;stroke:var(--mg-green2);fill:none;stroke-width:2.4}
+.app .categories .category{border-radius:16px;background:#f4faf6}
+.app .categories .category.active{background:var(--mg-green)!important;color:#fff}
+.app .map-header .circle{background:#fff;box-shadow:0 8px 22px rgba(4,60,32,.18);border:0}
+.app .origin{background:#fff;border-radius:16px;box-shadow:0 10px 28px rgba(4,60,32,.18);border:0;padding:10px 16px;text-align:left}
+.app .origin-small{color:var(--mg-green2);font-weight:700;font-size:12px;display:block}
+.app .origin-large{color:var(--mg-ink);font-weight:800}
+@media (prefers-reduced-motion:reduce){.welcome-actions .btn,.app-screen .action{transition:none}}
+
+/* ===== v8 mess-fix sweep (2026-12-23) ===== */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+img,video,svg{max-width:100%}
+input,select,textarea,button{max-width:100%}
+/* Splash: kill absolute positioning inherited from movego-welcome.css
+   (left:8% + width:380px pushed buttons off the right edge) */
+.welcome{width:100%;max-width:100vw;overflow:hidden;justify-content:flex-end;padding:24px 20px calc(28px + env(safe-area-inset-bottom))}
+.welcome .brand{position:static;width:100%;padding:0;margin:auto 0}
+.welcome .brand-logo-img{width:min(78vw,340px);background:transparent}
+.welcome-actions{position:static;left:auto;right:auto;bottom:auto;width:100%;max-width:380px;margin:0 auto}
+.welcome-actions .btn{width:100%;min-height:58px;padding:15px 18px;font-size:17px}
+.welcome-actions .arrow{position:static;width:20px;height:20px;flex:none}
+/* Phone: placeholder must not look like an entered number */
+.phone-screen .number-field input::placeholder{color:#9db8a8;font-weight:500;opacity:1}
+.phone-screen .number-field select{border:0;background:transparent;font-weight:700;color:var(--mg-ink);width:auto;max-width:92px;padding:10px 0}
+.phone-screen .intro{width:100%;max-width:480px;margin-left:auto;margin-right:auto}
+.phone-screen .next{position:static}
+/* Home: sheet fits, categories show ~4, nothing cut off */
+.app{width:100%;max-width:100vw}
+.app .bottom-sheet{left:0;right:0;width:100%;max-height:52dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.app .categories{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.app .categories::-webkit-scrollbar{display:none}
+.app .categories .category{flex:0 0 22%;min-width:76px}
+.app .origin{width:auto;max-width:min(72vw,240px)}
+.app .map-header{left:14px;right:14px;width:auto}
+.app .destination{width:100%}
+.leaflet-container{font:inherit}
+.mg-map-dark .leaflet-tile-pane{filter:invert(90%) hue-rotate(180deg) brightness(.9) contrast(.9)}
+.leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.75)!important}
+/* Generic mobile sweep */
+.app-screen,.phone-screen,.verify-screen,.shell{width:100%;max-width:100vw;overflow-x:hidden}
+.app-screen .carousel,.app-screen .actions,.verify-screen .content,.shell .content{width:100%;max-width:480px;margin-left:auto;margin-right:auto}
+@media(max-width:380px){.welcome .brand-logo-img{width:84vw}.app .categories .category{flex-basis:24%}}

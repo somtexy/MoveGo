@@ -1,0 +1,112 @@
+/* MoveGo v9 — one smooth design system over every screen.
+   Passenger, driver, admin, menu, dashboard. No photos: icons/vector only. */
+:root{--mg-green:#00a651;--mg-green2:#007a3d;--mg-deep:#063d2a;--mg-ink:#101828;--mg-muted:#667085;--mg-bg:#f4f7f5;--mg-card:#fff;--mg-line:#e4eae6;--mg-soft:#e8f6ee;--mg-radius:20px;--mg-shadow:0 10px 30px rgba(6,61,42,.10);--mg-shadow-sm:0 4px 14px rgba(6,61,42,.08)}
+html[data-theme="dark"]{--mg-ink:#eef7f0;--mg-muted:#a9bdb0;--mg-bg:#0c1510;--mg-card:#17241c;--mg-line:#2b3d32;--mg-soft:#143325;--mg-shadow:0 10px 30px rgba(0,0,0,.45);--mg-shadow-sm:0 4px 14px rgba(0,0,0,.35)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,video,svg{max-width:100%}
+input,select,textarea,button{max-width:100%;font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{transition:transform .15s ease,background .2s ease,box-shadow .2s ease,opacity .2s ease}
+button:active{transform:scale(.98)}
+a{transition:color .2s ease,background .2s ease}
+:focus-visible{outline:3px solid rgba(0,166,81,.45);outline-offset:2px}
+::placeholder{color:#98a2b3!important;opacity:1}
+@keyframes mg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main{animation:mg-in .35s ease both}
+@media(prefers-reduced-motion:reduce){main{animation:none}button,a{transition:none}}
+h1,h2,h3{letter-spacing:-.02em;color:var(--mg-ink)}
+/* Primary actions everywhere */
+.primary,.primary-button,.btn-primary,.next,.verify-btn,.actions button,.action-phone{background:linear-gradient(135deg,var(--mg-green),var(--mg-green2))!important;color:#fff!important;border:0!important;border-radius:16px!important;box-shadow:0 8px 20px rgba(0,166,81,.28);font-weight:700}
+.primary:disabled,.verify-btn:disabled{opacity:.5;box-shadow:none}
+.secondary,.secondary-btn,.btn-outline,.quiet,.outline{border-radius:16px!important;font-weight:650}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-radius:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--mg-green)!important;box-shadow:0 0 0 3px rgba(0,166,81,.18);outline:none}
+/* Cards / panels / dashboard */
+.card,.panel,.summary,.mini-summary,.form-section,.history-item,.detail,.route-box,.notice,.empty{border-radius:var(--mg-radius)}
+.card,.panel{box-shadow:var(--mg-shadow-sm)}
+.pill,.tag,.preview-tag,.demo-badge{border-radius:999px!important}
+.back{border-radius:50%!important;flex:none}
+.top,.topbar{max-width:100%}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--mg-line);overflow-wrap:anywhere}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border-radius:999px!important;padding:10px 16px;font-weight:650}
+.tabs button.active{background:linear-gradient(135deg,var(--mg-green),var(--mg-green2))!important;color:#fff!important;border-color:transparent!important}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+/* Welcome / splash */
+.welcome{width:100%;max-width:100vw;overflow:hidden}
+.brand-logo-img,.movego-shared-logo{background:transparent!important;max-width:min(78vw,340px);height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.18))}
+.welcome-actions{width:100%;max-width:400px;margin-inline:auto;padding-inline:20px}
+.welcome-actions .btn{width:100%;min-height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none}
+.welcome-actions .btn-outline{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.75);backdrop-filter:blur(6px)}
+/* Onboarding hero = vector panel, no photo */
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(150deg,#00c853,#007a3d 60%,#063d2a)!important;display:grid;place-items:center;min-height:240px}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 46px),repeating-linear-gradient(25deg,rgba(255,255,255,.06) 0 2px,transparent 2px 58px)}
+.hero .mg-hero-icon{position:relative;width:118px;height:118px;color:#fff;filter:drop-shadow(0 14px 24px rgba(0,0,0,.3))}
+.city-art,.illustration{background:linear-gradient(160deg,transparent,#dff3e7 55%,#bfe8d2)!important;opacity:1}
+html[data-theme="dark"] .city-art,html[data-theme="dark"] .illustration{background:linear-gradient(160deg,transparent,#143325 55%,#0e2a1d)!important}
+.bottom-art{display:none!important}
+.mg-verify-icon{display:grid;place-items:center;width:84px;height:84px;margin:26px auto 6px;border-radius:26px;background:var(--mg-soft);color:var(--mg-green2)}
+.mg-verify-icon svg{width:42px;height:42px}
+/* Role cards = vector panels */
+.role-card{border-radius:24px!important;overflow:hidden;box-shadow:var(--mg-shadow-sm);width:100%;text-align:left}
+.role-card .mg-role-art{display:grid;place-items:center;height:150px;color:#fff;background:linear-gradient(140deg,#00c853,#007a3d)}
+.role-card[data-role="driver"] .mg-role-art{background:linear-gradient(140deg,#0b3d2e,#063d2a)}
+.role-card .mg-role-art svg{width:76px;height:76px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
+.role-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--mg-soft);color:var(--mg-green2);flex:none}
+.role-icon svg{width:24px;height:24px}
+/* Home map + sheet + categories */
+.map{background:#e8ede7}
+.leaflet-container{font:inherit}
+.bottom-sheet{border-radius:28px 28px 0 0!important;box-shadow:0 -12px 34px rgba(6,61,42,.16)!important;max-height:54dvh;overflow-y:auto}
+.categories{display:flex!important;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 8px}
+.categories::-webkit-scrollbar{display:none}
+.category{flex:1 0 72px!important;min-width:72px;border-radius:18px!important;padding:12px 4px!important;gap:7px;background:var(--mg-card)}
+.category.active{background:var(--mg-soft)!important;color:var(--mg-deep)!important;box-shadow:inset 0 0 0 2px var(--mg-green)}
+html[data-theme="dark"] .category.active{color:#bff0d4!important}
+.cat-icon,.movego-3d-icon{width:48px!important;height:48px!important;display:grid!important;place-items:center;border-radius:16px;background:var(--mg-soft);color:var(--mg-green2);overflow:visible!important}
+.category.active .cat-icon{background:#fff;color:var(--mg-green2)}
+.cat-icon svg,.movego-dest-icon{width:28px;height:28px}
+.destination{border-radius:16px!important;min-height:56px;box-shadow:var(--mg-shadow-sm)}
+.origin{max-width:min(72vw,240px);border-radius:18px!important;box-shadow:var(--mg-shadow)!important}
+.circle{box-shadow:var(--mg-shadow-sm)!important;flex:none}
+.map-header{max-width:100%}
+/* Service options (destination / ride-options) */
+.service-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px}
+.service{border-radius:18px!important;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mg-green2)}
+.service.selected{background:var(--mg-soft)!important;box-shadow:inset 0 0 0 2px var(--mg-green)}
+.service span{color:var(--mg-ink)}
+.vehicle{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--mg-soft);color:var(--mg-green2);flex:none}
+.vehicle svg{width:30px;height:30px}
+.option{border-radius:20px!important;box-shadow:var(--mg-shadow-sm)}
+/* Drawer menu */
+.drawer{width:min(86vw,340px)!important;border-radius:0 28px 28px 0;box-shadow:12px 0 34px rgba(6,61,42,.2)!important;transition:transform .3s cubic-bezier(.32,.72,.24,1)!important;overflow-y:auto}
+.drawer-head{gap:12px}
+.avatar{border-radius:18px!important;background:linear-gradient(135deg,var(--mg-green),var(--mg-green2))!important;color:#fff!important;font-weight:800;flex:none;overflow:hidden}
+.menu-item{min-height:54px!important;border-radius:14px;padding:10px 10px!important;gap:14px}
+.menu-item:hover,.menu-item:active{background:var(--mg-soft)}
+.menu-icon{display:grid!important;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--mg-soft);color:var(--mg-green2);flex:none;font-size:17px}
+.menu-icon svg{width:20px;height:20px}
+.menu-chevron{margin-left:auto;color:var(--mg-muted)}
+.driver-mode{border-radius:16px;background:var(--mg-deep);color:#fff!important;padding:15px 16px!important;font-weight:700;text-decoration:none;display:flex;justify-content:space-between}
+.theme-row{display:flex;align-items:center;justify-content:space-between;padding:12px 10px}
+.search-panel{border-radius:28px 28px 0 0!important;transition:transform .3s cubic-bezier(.32,.72,.24,1)!important}
+.toast{border-radius:14px!important;box-shadow:var(--mg-shadow)}
+/* Phone / verify */
+.number-field{border-radius:16px!important;min-height:60px}
+#country{width:auto!important;min-width:64px!important;max-width:84px!important;color:inherit!important;font-weight:700}
+.number-field::after{display:none!important}
+.digit{border-radius:14px!important}
+.code-boxes{display:flex;gap:8px;justify-content:space-between}
+.code-boxes .digit{flex:1;min-width:0;text-align:center}
+/* Driver dashboard + admin */
+.shell,.app{max-width:560px}
+.availability,.bidding-panel{border-radius:var(--mg-radius)}
+.switch .track,.theme-switch{border-radius:999px}
+.wordmark{letter-spacing:-.03em}
+@media(max-width:380px){.category{flex-basis:66px!important;min-width:66px}.code-boxes{gap:6px}.welcome-actions{padding-inline:16px}}

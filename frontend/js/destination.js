@@ -55,7 +55,9 @@ byId('use-location')?.addEventListener('click', () => {
 try {
   const saved = sessionStorage.getItem('movego_saved_destination');
   if (saved) {
-    dropoff.value = saved;
+    let label = saved;
+    try { const o = JSON.parse(saved); if (o && typeof o === 'object') label = o.label || o.address || o.name || ''; } catch (_) {}
+    dropoff.value = label;
     sessionStorage.removeItem('movego_saved_destination');
   }
 } catch (_) {}

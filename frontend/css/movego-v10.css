@@ -1,0 +1,99 @@
+/* MoveGo v10 — overflow/clipping sweep over v9 (loaded last on all 30 screens).
+   Fixes the visible v9 render issues + the same class everywhere:
+   phone Next shifted left, flag/placeholder squeeze, payment black bar,
+   account banner/avatar overflow, hidden elements showing, hero contrast. */
+
+/* 1. Hidden must stay hidden (panel input display:block was overriding
+      [hidden], showing the native "Choose File" picker on Account) */
+[hidden]{display:none!important}
+
+/* 2. Flex/grid children may shrink instead of pushing siblings off-screen */
+main *,header *,section *,nav *,form *,label *{min-width:0}
+img{max-width:100%}
+p,strong,small,span,h1,h2,h3{overflow-wrap:break-word}
+
+/* 3. Phone screen: rideo made .next position:static but phone.css left:50% +
+      translateX(-50%) survived, shifting the button half its width left */
+.phone-screen .next{position:static!important;left:auto!important;right:auto!important;
+  transform:none;width:100%!important;max-width:100%;margin-top:18px}
+.phone-screen .next:active{transform:scale(.98)}
+.phone-screen .number-field{display:flex;align-items:center;gap:9px;padding:0 14px}
+.phone-screen .flag{display:flex;flex:none;width:27px;height:19px;border-radius:3px;
+  overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.phone-screen .flag span{flex:1 1 0;background:#078850}
+.phone-screen .flag span:nth-child(2){background:#fff}
+.phone-screen #country{flex:none;width:auto!important;min-width:58px!important;
+  max-width:76px!important;padding:10px 2px;font-weight:700;background:transparent}
+.phone-screen .separator{flex:none}
+.phone-screen #phone{flex:1 1 auto;width:auto!important;min-width:0;padding:12px 0}
+
+/* 4. Payment: generic .destination pill styling (width:100%, padding, min-height)
+      was hitting the route dot span.dot.destination -> huge black bar and the
+      destination text squeezed into a vertical column */
+.route .dot,.route .dot.destination{display:block;flex:none;width:11px!important;
+  height:11px!important;min-height:0!important;padding:0!important;border-radius:3px;
+  box-shadow:none;margin-top:11px}
+.route .dot.pickup{border:3px solid var(--green,#008b59);border-radius:50%;background:transparent}
+.route .dot.destination{background:var(--text,#15251b);border:0}
+.route>div{display:flex;align-items:flex-start;gap:13px}
+.route p{flex:1 1 auto;min-width:0}
+.route strong{overflow-wrap:anywhere}
+.summary-row strong{overflow-wrap:anywhere;text-align:right}
+
+/* 5. Account: avatar must stay a 64px tile (broken/alt image text was expanding
+      it into a banner and pushing the name off the right edge) */
+.identity{display:flex;align-items:center;gap:16px}
+.identity>div{min-width:0;flex:1 1 auto}
+.identity .avatar,#avatar.movego-photo-avatar{flex:0 0 64px!important;width:64px!important;
+  height:64px!important;overflow:hidden;border-radius:20px!important;
+  display:grid;place-items:center;font-size:26px}
+.identity .avatar img,#avatar.movego-photo-avatar img{width:100%!important;height:100%!important;
+  object-fit:cover;display:block}
+.identity h1{overflow-wrap:anywhere}
+.top strong{min-width:0;overflow-wrap:anywhere}
+.top .tag{flex:none}
+/* Photo buttons were white text on var(--card)=white */
+.movego-photo-controls button{background:linear-gradient(135deg,#00a651,#007a3d)!important;
+  color:#fff!important;border:0!important;border-radius:14px;padding:11px 16px;font-weight:700}
+.movego-photo-controls #movego-avatar-remove{background:#eef3ef!important;color:#b3261e!important}
+
+/* 6. Green hero banners: white text (dark-on-green + faint subtext in v9) */
+section.hero{color:#fff}
+section.hero h1,section.hero h2{color:#fff!important}
+section.hero p{color:rgba(255,255,255,.88)!important}
+section.hero .eyebrow{color:#bff0d4!important}
+
+/* 7. Home categories: all five fit the sheet, none clipped at the right edge */
+.categories{display:flex!important;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px}
+.categories::-webkit-scrollbar{display:none}
+.categories .category{flex:1 1 0!important;min-width:0!important;padding:12px 2px!important}
+.categories .category span:last-child{font-size:11px;white-space:nowrap}
+.cat-icon,.movego-3d-icon{width:44px!important;height:44px!important}
+@media(max-width:360px){.cat-icon,.movego-3d-icon{width:38px!important;height:38px!important}
+  .categories .category span:last-child{font-size:10px}}
+
+/* 8. Onboarding hero icon sits inside the panel, not clipped at its base */
+.hero{min-height:220px;padding:28px 16px}
+.hero .mg-hero-icon{width:104px;height:104px}
+
+/* 9. Chips/tabs rows wrap instead of clipping their last item */
+.chips,.filter-row,.tabs{flex-wrap:wrap}
+.tabs{overflow-x:visible}
+
+/* 10. Long values in summary/detail rows wrap, never overflow the card */
+.detail-line strong,.summary-row strong,.item-top .fare{overflow-wrap:anywhere}
+input,select,textarea{max-width:100%}
+
+/* 11. Destination/ride-options service row: v9 auto-fit minmax(62px,1fr) made
+       104px columns, pushing inHurry/Couriers off the right edge */
+.ride-kind .service-options,.service-options{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px;overflow:visible!important}
+.ride-kind .service-options .service{flex:none!important;min-width:0!important;min-height:92px}
+.service{min-width:0!important;padding:12px 2px!important}
+.service span{font-size:11px;white-space:nowrap}
+.service .vehicle{width:46px;height:46px}
+.service svg{width:34px;height:34px;flex:none}
+
+/* 12. Status rows: label never wraps mid-word, value wraps instead */
+.status-line{display:flex;justify-content:space-between;gap:14px}
+.status-line>span{flex:none;white-space:nowrap}
+.status-line>strong{text-align:right;overflow-wrap:anywhere}

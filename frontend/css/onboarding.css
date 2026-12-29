@@ -17,9 +17,9 @@ button { font:inherit; cursor:pointer; }
 .intro h1 span { color:var(--green); }
 .intro p { margin:15px 0 0; line-height:1.35; font-size:15px; }
 .hero { position:absolute; inset:105px 0 0; z-index:0; background-repeat:no-repeat; background-size:cover; background-position:center; }
-.hero-ride { background-image:linear-gradient(to bottom,var(--cream) 0%,transparent 28%,transparent 82%,#07432f 100%),url('../assets/images/onboarding-ride.jpg'); background-position:center,center bottom; }
-.hero-safety { background-image:linear-gradient(to bottom,var(--cream) 0%,transparent 32%,transparent 84%,#07432f 100%),url('../assets/images/onboarding-safety.jpg'); background-position:center,center bottom; }
-.hero-services { background-image:linear-gradient(to bottom,var(--cream) 0%,transparent 28%,transparent 84%,#07432f 100%),url('../assets/images/onboarding-services.jpg'); background-position:center,center bottom; }
+.hero-ride { background-image:linear-gradient(to bottom,var(--cream) 0%,transparent 28%,transparent 82%,#07432f 100%); background-position:center,center bottom; }
+.hero-safety { background-image:linear-gradient(to bottom,var(--cream) 0%,transparent 32%,transparent 84%,#07432f 100%); background-position:center,center bottom; }
+.hero-services { background-image:linear-gradient(to bottom,var(--cream) 0%,transparent 28%,transparent 84%,#07432f 100%); background-position:center,center bottom; }
 .dots { position:absolute; left:0; right:0; bottom:14px; z-index:3; display:flex; justify-content:center; gap:8px; }
 .dot { border:0; background:#dedede; border-radius:50%; width:9px; height:9px; padding:0; box-shadow:0 1px 3px #0005; }
 .dot.active { background:#fff; width:10px; height:10px; }

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#ffffff" name="theme-color"/><title>Driver search preview | MoveGo</title><link href="../css/confirm-ride.css?v=12" rel="stylesheet"/><script defer="" src="../js/theme.js?v=12"></script><script defer="" src="../js/driver-search.js?v=12"></script><link href="../css/modern-icons.css?v=1" rel="stylesheet"/><script defer="" src="../js/modern-icons.js?v=1"></script><link rel="stylesheet" href="../css/movego-back.css?v=option4-1">
-<link rel="manifest" href="/app/passenger/manifest.json">
-<meta name="theme-color" content="#16824a">
+<html lang="en"><head><script src="/js/movego-native.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#ffffff" name="theme-color"/><title>Driver search preview | MoveGo</title><link href="../css/confirm-ride.css?v=12" rel="stylesheet"/><script defer="" src="../js/theme.js?v=12"></script><script defer="" src="../js/driver-search.js?v=12"></script><link href="../css/modern-icons.css?v=1" rel="stylesheet"/><script defer="" src="../js/modern-icons.js?v=1"></script><link rel="stylesheet" href="../css/movego-back.css?v=option4-1">
+<link rel="manifest" href="/passenger/manifest.json">
+<meta name="theme-color" content="#111111">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="../js/movego-back.js?v=option4-1" defer></script>
 <script src="../js/movego-cache-register.js?v=3b0fc2dee2ef3968" defer data-movego-image-cache="1"></script>
-<link rel="stylesheet" href="../css/movego-design.css?v=2"></head>
+<link rel="stylesheet" href="../css/movego-design.css?v=9"><link rel="stylesheet" href="../css/movego-v9.css?v=9"><link rel="stylesheet" href="../css/movego-v10.css?v=10"><link rel="stylesheet" href="../css/movego-indrive.css?v=3-29dec"><script defer src="../js/movego-indrive.js?v=3-29dec"></script><link rel="stylesheet" href="../css/movego-loading.css?v=3-29dec"><script defer src="../js/movego-loading.js?v=3-29dec"></script></head>
 <body><main class="app"><header class="top"><a aria-label="Back to trip confirmation" class="back" href="confirm-ride.html"><svg aria-hidden="true" class="movego-back-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></a><h1>Finding your driver</h1></header>
 <section class="search-hero"><div aria-hidden="true" class="search-visual"><div class="ring ring-one"></div><div class="ring ring-two"></div><span class="car">🚘</span></div><p class="eyebrow">SEARCH ANIMATION PREVIEW</p><h2>Driver search experience</h2><p aria-live="polite" id="search-status" role="status">This animation is a UI preview. No drivers are being contacted.</p></section>
 <section class="mini-summary"><p><span>Pickup</span><strong id="pickup">—</strong></p><p><span>Destination</span><strong id="destination">—</strong></p><p><span>Service</span><strong id="service">—</strong></p></section>
@@ -16,7 +16,7 @@
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/app/passenger/sw.js")
+    navigator.serviceWorker.register("/passenger/sw.js")
       .catch(console.error);
   });
 }

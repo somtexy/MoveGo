@@ -1,5 +1,5 @@
-/* MoveGo live map v2 — Leaflet (light, low-data) + CARTO/OSM tiles, free, no key.
-   Primary: CARTO basemaps (OSM data, fast CDN, light+dark). Fallback: OSM standard.
+/* MoveGo live map v8 — Leaflet + OpenStreetMap standard tiles, free, no API key.
+   CARTO basemaps removed: they now return 'API KEY REQUIRED' tiles.
    Route line: verified geometry if present, else OSRM public router; on failure
    endpoints only — never a fake straight "road" line. Real markers only. */
 (() => {
@@ -23,27 +23,20 @@
       inertia: true, worldCopyJump: true,
     }).setView([9.0765, 7.3986], 13); // Abuja centre, default camera only
     L.control.zoom({ position: 'topright' }).addTo(map);
-    const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
-    const tiles = {
-      light: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-      dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    };
-    let tileLayer = null, fellBack = false;
+    const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+    let tileLayer = null;
     function setTiles() {
       const dark = document.documentElement.dataset.theme === 'dark';
-      const next = L.tileLayer(fellBack
-        ? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
-        : tiles[dark ? 'dark' : 'light'], {
-        maxZoom: 19, subdomains: 'abcd', detectRetina: false,
+      root.classList.toggle('mg-map-dark', dark);
+      if (tileLayer) return; // OSM tiles are theme-neutral; dark via CSS filter
+      tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, detectRetina: false,
         keepBuffer: 2, updateWhenIdle: true,
         referrerPolicy: 'strict-origin-when-cross-origin', attribution: ATTR,
+      }).addTo(map);
+      tileLayer.on('tileerror', () => {
+        if (label) label.textContent = 'Map tiles unavailable · Check connection';
       });
-      next.on('tileerror', () => {
-        if (!fellBack) { fellBack = true; setTiles(); }
-        else if (label) label.textContent = 'Map tiles unavailable · Check connection';
-      });
-      if (tileLayer) map.removeLayer(tileLayer);
-      tileLayer = next.addTo(map);
     }
     setTiles();
     new MutationObserver(setTiles).observe(document.documentElement,

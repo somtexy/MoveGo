@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffdf8">
-<link rel="manifest" href="/app/passenger/manifest.json">
-<meta name="theme-color" content="#16824a">
+<html lang="en"><head><script src="/js/movego-native.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111111">
+<link rel="manifest" href="/passenger/manifest.json">
+<meta name="theme-color" content="#111111">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>MoveGo | Home</title><link rel="stylesheet" href="../css/home.css?v=2"><link rel="stylesheet" href="../css/theme.css?v=1"><script src="../js/theme.js?v=1" defer></script><script src="../js/home.js?v=20-19" defer></script><link rel="stylesheet" href="../css/modern-icons.css?v=1"><script src="../js/modern-icons.js?v=1" defer></script><style>
 body.movego-auth-pending > main {visibility:hidden}
 #auth-gate {position:fixed;inset:0;z-index:99999;background:#fffdf8;color:#18392b;display:flex;align-items:center;justify-content:center;padding:24px;font:16px/1.6 system-ui,sans-serif;text-align:center}
 #auth-gate button {background:#087d4d;color:white;border:0;border-radius:12px;padding:12px 24px;font:inherit;cursor:pointer;margin-top:12px}
-</style><script src="../js/home-auth.js?v=28" defer></script><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</style><script src="../js/home-auth.js?v=28" defer></script><link rel="stylesheet" href="../css/vendor/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="../css/home-map.css?v=32-1">
-<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script defer src="../js/home-map.js?v=32-1"></script><link rel="stylesheet" href="../css/movego-back.css?v=option4-1">
+<script defer src="../js/vendor/leaflet.js?v=1.9.4"></script>
+<script defer src="../js/home-map.js?v=9"></script><link rel="stylesheet" href="../css/movego-back.css?v=option4-1">
 <script src="../js/movego-back.js?v=option4-1" defer></script>
 
 <!-- MOVEGO-3D-CATEGORIES-V2 -->
@@ -26,13 +26,13 @@ body.movego-auth-pending > main {visibility:hidden}
 @media(max-width:380px){.bottom-sheet .categories .category{flex-basis:83px;min-width:83px}.bottom-sheet .categories .cat-icon.movego-3d-icon{width:77px;height:62px}}
 </style>
 <link rel="stylesheet" href="../css/home-suggestions.css?v=part2-1"><script defer src="../js/home-suggestions.js?v=part2-1"></script><link rel="stylesheet" href="../css/menu-profile-polish.css?v=1"><script defer src="../js/menu-profile-polish.js?v=1"></script><script src="../js/movego-cache-register.js?v=3b0fc2dee2ef3968" defer data-movego-image-cache="1"></script>
-<link rel="stylesheet" href="../css/movego-design.css?v=2"></head>
+<link rel="stylesheet" href="../css/movego-design.css?v=9"><link rel="stylesheet" href="../css/movego-rideo.css?v=9"><link rel="stylesheet" href="../css/movego-v9.css?v=9"><link rel="stylesheet" href="../css/movego-v10.css?v=10"><link rel="stylesheet" href="../css/movego-indrive.css?v=3-29dec"><script defer src="../js/movego-indrive.js?v=3-29dec"></script><link rel="stylesheet" href="../css/movego-loading.css?v=3-29dec"><script defer src="../js/movego-loading.js?v=3-29dec"></script></head>
 <body class="movego-auth-pending"><div id="auth-gate" role="status"><div><strong>Checking your MoveGo account…</strong><p data-auth-message>Connecting securely to MoveGo.</p><button type="button" onclick="location.reload()" hidden>Try again</button></div></div><main class="app" aria-label="MoveGo passenger home">
   <div class="map" id="live-map" aria-label="Interactive street map"></div>
   <header class="map-header"><button type="button" id="menu-btn" class="circle dark" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><span class="demo-badge" id="map-status">LIVE STREET MAP</span><button type="button" id="alerts-btn" class="circle" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></header>
   <button type="button" id="location-card" class="origin"><span class="origin-small">Where from</span><span class="origin-large">Your location <span aria-hidden="true">›</span></span></button>
   <button type="button" id="locate-btn" class="circle locate" aria-label="Request device location"><svg viewBox="0 0 24 24"><path d="m20 4-7 16-2.8-7.2L4 10l16-6Z"/></svg></button>
-  <section class="bottom-sheet" aria-label="Book a ride"><nav class="categories" aria-label="Ride types"><button class="category active" type="button" data-service="Ride" aria-pressed="true"><span class="cat-icon movego-3d-icon"><img src="/app/assets/icons/ride-categories/ride.webp" alt="" loading="eager" decoding="async"></span><span>Ride</span></button><button class="category" type="button" data-service="Comfort" aria-pressed="false"><span class="cat-icon movego-3d-icon"><img src="/app/assets/icons/ride-categories/comfort.webp" alt="" loading="eager" decoding="async"></span><span>Comfort</span></button><button class="category movego-keke-soon" type="button" disabled aria-disabled="true" title="Keke rides are coming soon"><span class="cat-icon movego-3d-icon"><img src="/app/assets/icons/ride-categories/keke.webp" alt="" loading="eager" decoding="async"></span><span>Keke</span></button><button class="category" type="button" data-service="One Click" aria-pressed="false"><span class="cat-icon movego-3d-icon"><img src="/app/assets/icons/ride-categories/inhurry.webp" alt="" loading="eager" decoding="async"></span><span>inHurry</span></button><button class="category" type="button" data-service="Couriers" aria-pressed="false"><span class="cat-icon movego-3d-icon"><img src="/app/assets/icons/ride-categories/couriers.webp" alt="" loading="eager" decoding="async"></span><span>Couriers</span></button></nav><button type="button" id="destination-btn" class="destination"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Where to &amp; for how much?</span></button></section>
+  <section class="bottom-sheet" aria-label="Book a ride"><nav class="categories" aria-label="Ride types"><button class="category active" type="button" data-service="Ride" aria-pressed="true"><span class="cat-icon movego-3d-icon"><svg class="mg-cat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v3M20 16v3M3 16h18M5 16l1.6-5.2A2 2 0 0 1 8.5 9.3h7a2 2 0 0 1 1.9 1.5L19 16M7.5 13.5h.01M16.5 13.5h.01"/></svg></span><span>Ride</span></button><button class="category" type="button" data-service="Comfort" aria-pressed="false"><span class="cat-icon movego-3d-icon"><svg class="mg-cat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v3M20 16v3M3 16h18M5 16l1.6-5.2A2 2 0 0 1 8.5 9.3h7a2 2 0 0 1 1.9 1.5L19 16M7.5 13.5h.01M16.5 13.5h.01"/><path d="m18.5 3 .6 1.6L20.7 5l-1.6.5L18.5 7l-.6-1.5L16.3 5l1.6-.4z"/></svg></span><span>Comfort</span></button><button class="category movego-keke-soon" type="button" disabled aria-disabled="true" title="Keke rides are coming soon"><span class="cat-icon movego-3d-icon"><svg class="mg-cat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6a7 7 0 0 1 14 0v6M3 20h18M7 20a2 2 0 1 0 4 0M14 20a2 2 0 1 0 4 0M12 7v6M8.5 13h7"/></svg></span><span>Keke</span></button><button class="category" type="button" data-service="One Click" aria-pressed="false"><span class="cat-icon movego-3d-icon"><svg class="mg-cat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span><span>inHurry</span></button><button class="category" type="button" data-service="Couriers" aria-pressed="false"><span class="cat-icon movego-3d-icon"><svg class="mg-cat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 7v10l9 5 9-5V7M12 12v10"/></svg></span><span>Couriers</span></button></nav><button type="button" id="destination-btn" class="destination"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Where you want to go?</span></button></section>
   <div id="drawer-backdrop" class="scrim" hidden></div>
   <aside id="drawer" class="drawer" aria-label="Passenger menu" aria-hidden="true" inert>
     <div class="drawer-head">
@@ -63,7 +63,7 @@ body.movego-auth-pending > main {visibility:hidden}
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/app/passenger/sw.js")
+    navigator.serviceWorker.register("/passenger/sw.js")
       .catch(console.error);
   });
 }

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script src="/js/movego-native.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fffdf8">
+  <meta name="theme-color" content="#111111">
   <meta name="description" content="MoveGo — your ride, your way.">
-  <link rel="manifest" href="/app/passenger/manifest.json">
-<meta name="theme-color" content="#16824a">
+  <link rel="manifest" href="/passenger/manifest.json">
+<meta name="theme-color" content="#111111">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>MoveGo | Welcome</title>
@@ -24,11 +24,11 @@
 <link rel="stylesheet" href="../css/movego-shared-logo.css?v=1">
   <script src="../js/returning-session.js?v=1" defer></script>
 <script src="../js/movego-cache-register.js?v=3b0fc2dee2ef3968" defer data-movego-image-cache="1"></script>
-<link rel="stylesheet" href="../css/movego-design.css?v=2"></head>
+<link rel="stylesheet" href="../css/movego-design.css?v=9"><link rel="stylesheet" href="../css/movego-rideo.css?v=9"><link rel="stylesheet" href="../css/movego-v9.css?v=9"><link rel="stylesheet" href="../css/movego-v10.css?v=10"><link rel="stylesheet" href="../css/movego-indrive.css?v=3-29dec"><script defer src="../js/movego-indrive.js?v=3-29dec"></script><link rel="stylesheet" href="../css/movego-loading.css?v=3-29dec"><script defer src="../js/movego-loading.js?v=3-29dec"></script></head>
 <body>
-  <main class="app-screen" aria-label="MoveGo welcome">
+  <main class="app-screen mg-mapbg" aria-label="MoveGo welcome">
     <header class="app-header">
-      <a class="brand" href="./index.html" aria-label="MoveGo home"><img class="movego-shared-logo" src="../assets/movego-original-logo.png?v=1" alt="MoveGo — Your city. Your ride."></a>
+      <a class="brand" href="./index.html" aria-label="MoveGo home"><img class="movego-shared-logo" src="../assets/movego-original-logo.png?v=9" alt="MoveGo — Your city. Your ride."></a>
       <button class="skip-button" id="skip" type="button">Skip</button>
     </header>
 
@@ -36,15 +36,15 @@
       <div class="slides" id="slides">
         <article class="slide" aria-roledescription="slide" aria-label="1 of 3">
           <div class="intro"><h1>Your ride,<br><span>your way</span></h1><p>Fair prices. Reliable drivers.<br>A smoother way to move.</p></div>
-          <div class="hero hero-ride" role="img" aria-label="Passenger with a phone and a car in the city"></div>
+          <div class="hero hero-ride" role="img" aria-label="Ride illustration"><svg class="mg-hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6"/></svg></div>
         </article>
         <article class="slide" aria-roledescription="slide" aria-label="2 of 3" inert>
           <div class="intro"><h1>Your <span>safety</span><br>comes first</h1><p>Verified drivers, ratings and safety<br>tools to give you peace of mind<br>on every trip.</p></div>
-          <div class="hero hero-safety" role="img" aria-label="Passenger with verified driver, ratings and safety features"></div>
+          <div class="hero hero-safety" role="img" aria-label="Safety illustration"><svg class="mg-hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
         </article>
         <article class="slide" aria-roledescription="slide" aria-label="3 of 3" inert>
           <div class="intro"><h1>More than just<br><span>rides</span></h1><p>Get around the city or send<br>packages — all in one app.</p></div>
-          <div class="hero hero-services" role="img" aria-label="City and ride categories, including comfort and couriers"></div>
+          <div class="hero hero-services" role="img" aria-label="Services illustration"><svg class="mg-hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 7v10l9 5 9-5V7M12 12v10"/></svg></div>
         </article>
       </div>
       <div class="dots" aria-label="Choose welcome slide">
@@ -69,7 +69,7 @@
   <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/app/passenger/sw.js")
+    navigator.serviceWorker.register("/passenger/sw.js")
       .catch(console.error);
   });
 }

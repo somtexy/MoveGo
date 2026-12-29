@@ -1,0 +1,36 @@
+/* MoveGo v3 loading system — splash, skeletons, spinners, transitions, map + search */
+:root{--mg-lime:#c8f31d;--mg-ink:#111}
+#mg-splash{position:fixed;inset:0;z-index:9999;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s ease,visibility .45s}
+#mg-splash.done{opacity:0;visibility:hidden;pointer-events:none}
+#mg-splash .mg-logo{font:800 40px/1 Roboto,system-ui,sans-serif;color:#fff;letter-spacing:-.5px;animation:mg-pulse 1.2s ease-in-out infinite}
+#mg-splash .mg-logo b{color:var(--mg-lime)}
+#mg-splash .mg-bar{width:150px;height:5px;border-radius:99px;background:#2a2a2a;overflow:hidden}
+#mg-splash .mg-bar i{display:block;height:100%;width:40%;border-radius:99px;background:var(--mg-lime);animation:mg-slide 1s ease-in-out infinite}
+#mg-splash .mg-tag{color:#9a9a9a;font:500 13px Roboto,system-ui,sans-serif}
+@keyframes mg-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.85}}
+@keyframes mg-slide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+#mg-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--mg-lime);z-index:9998;transition:width .3s ease,opacity .3s;opacity:0}
+#mg-progress.on{opacity:1}
+body.mg-enter main,body.mg-enter .app{animation:mg-in .38s ease both}
+@keyframes mg-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.mg-leave main,body.mg-leave .app{opacity:.35;transform:translateY(6px);transition:.22s ease}
+.mg-skeleton{border-radius:14px;background:linear-gradient(100deg,#1d1d1d 40%,#2c2c2c 50%,#1d1d1d 60%);background-size:200% 100%;animation:mg-shimmer 1.25s linear infinite;min-height:18px}
+@keyframes mg-shimmer{to{background-position:-200% 0}}
+.mg-skel-card{padding:16px;background:#1b1b1b;border-radius:18px;display:grid;gap:10px;margin:10px 0}
+button.mg-busy{position:relative;pointer-events:none;opacity:.85}
+button.mg-busy::after{content:"";width:18px;height:18px;margin-left:10px;display:inline-block;vertical-align:-4px;border-radius:50%;border:3px solid rgba(0,0,0,.25);border-top-color:#111;animation:mg-spin .7s linear infinite}
+@keyframes mg-spin{to{transform:rotate(360deg)}}
+.mg-map-loading{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:linear-gradient(100deg,#181818 40%,#242424 50%,#181818 60%);background-size:200% 100%;animation:mg-shimmer 1.4s linear infinite;color:#cfcfcf;font:600 14px Roboto,system-ui,sans-serif;transition:opacity .4s}
+.mg-map-loading.done{opacity:0;pointer-events:none}
+.mg-map-pin{width:34px;height:34px;border-radius:50% 50% 50% 0;background:var(--mg-lime);transform:rotate(-45deg);animation:mg-bounce .8s ease-in-out infinite}
+@keyframes mg-bounce{0%,100%{transform:rotate(-45deg) translate(0,0)}50%{transform:rotate(-45deg) translate(-6px,-6px)}}
+.search-visual .ring{animation:mg-radar 2s ease-out infinite}
+.search-visual .ring-two{animation-delay:1s}
+@keyframes mg-radar{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.search-visual .car{animation:mg-bob 1.1s ease-in-out infinite;display:inline-block}
+@keyframes mg-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mg-breakdown{background:#1b1b1b;border-radius:18px;padding:16px;margin:14px 0;color:#eee}
+.mg-breakdown .row{display:flex;justify-content:space-between;padding:7px 0;color:#bbb;font-size:14px}
+.mg-breakdown .row.total{border-top:1px solid #333;margin-top:8px;padding-top:12px;color:#fff;font-weight:800;font-size:17px}
+.mg-breakdown .row b{color:#fff}
+@media (prefers-reduced-motion:reduce){#mg-splash .mg-logo,#mg-splash .mg-bar i,.mg-skeleton,.mg-map-loading,.mg-map-pin,.search-visual .ring,.search-visual .car{animation:none}body.mg-enter main{animation:none}}

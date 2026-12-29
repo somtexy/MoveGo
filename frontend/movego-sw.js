@@ -1,7 +1,7 @@
 /* MoveGo app image cache: public bundled artwork only; never cache authenticated APIs. */
-const IMAGE_CACHE = 'movego-images-3b0fc2dee2ef3968';
+const IMAGE_CACHE = 'movego-images-v9';
 const IMAGE_PREFIX = 'movego-images-';
-const PRELOAD_IMAGES = ["/app/assets/icons/icon-192.png","/app/assets/icons/icon-512.png","/app/assets/icons/icon-maskable-512.png","/app/assets/icons/ride-categories/comfort.webp","/app/assets/icons/ride-categories/couriers.webp","/app/assets/icons/ride-categories/inhurry.webp","/app/assets/icons/ride-categories/keke.webp","/app/assets/icons/ride-categories/ride.webp","/app/assets/images/onboarding-ride.jpg","/app/assets/images/onboarding-safety.jpg","/app/assets/images/onboarding-services.jpg","/app/assets/images/otp-whatsapp-art.jpg","/app/assets/images/profile-welcome-art.jpg","/app/assets/images/role-driver.jpg","/app/assets/images/role-passenger.jpg","/app/assets/maps/demo-city.svg","/app/assets/movego-original-logo.png"];
+const PRELOAD_IMAGES = ["/app/assets/icons/icon-192.png","/app/assets/icons/icon-512.png","/app/assets/icons/icon-maskable-512.png","/app/assets/movego-original-logo.png"];
 const ALLOWED_EXT = /\.(?:png|jpe?g|webp|gif|svg|avif|ico)$/i;
 function publicImage(url) {
   const u = new URL(url);
