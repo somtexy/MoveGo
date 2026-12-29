@@ -12,7 +12,7 @@
 #mg-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--mg-lime);z-index:9998;transition:width .3s ease,opacity .3s;opacity:0}
 #mg-progress.on{opacity:1}
 body.mg-enter main,body.mg-enter .app{animation:mg-in .38s ease both}
-@keyframes mg-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mg-in{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
 body.mg-leave main,body.mg-leave .app{opacity:.35;transform:translateY(6px);transition:.22s ease}
 .mg-skeleton{border-radius:14px;background:linear-gradient(100deg,#1d1d1d 40%,#2c2c2c 50%,#1d1d1d 60%);background-size:200% 100%;animation:mg-shimmer 1.25s linear infinite;min-height:18px}
 @keyframes mg-shimmer{to{background-position:-200% 0}}

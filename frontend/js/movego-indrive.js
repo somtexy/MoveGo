@@ -39,7 +39,7 @@ if(dest){
   }
   if(!document.querySelector('.mg-price-row')){
     var row=document.createElement('div');row.className='mg-price-row';
-    row.innerHTML='<label><small>Your price</small><input id="mg-offer" inputmode="numeric" placeholder="2,500"></label><button class="primary" type="button" id="mg-offer-go">Find driver</button>';
+    row.innerHTML='<label><small>Your price</small><span class="mg-naira" aria-hidden="true">\u20a6</span><input id="mg-offer" inputmode="numeric" aria-label="Your price in naira" placeholder="2,500"></label><button class="primary" type="button" id="mg-offer-go">Find driver</button>';
     dest.after(row);
     var inp=row.querySelector('#mg-offer');inp.value=localStorage.getItem('movego_offer')||'';
     inp.addEventListener('input',function(){localStorage.setItem('movego_offer',inp.value)});

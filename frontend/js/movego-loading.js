@@ -4,6 +4,11 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Splash (only on entry screens, once per session per page load)
+  const entry = /(index|welcome|phone)\.html$/.test(location.pathname) || location.pathname.endsWith("/");
+  let seen = false; try { seen = sessionStorage.getItem("mg-splash-seen") === "1"; } catch (e) {}
+  if (!entry || seen) { /* no splash on inner pages / repeat views */ }
+  else {
+  try { sessionStorage.setItem("mg-splash-seen", "1"); } catch (e) {}
   const splash = document.createElement("div");
   splash.id = "mg-splash"; splash.setAttribute("aria-hidden", "true");
   splash.innerHTML = '<div class="mg-logo">Move<b>Go</b></div><div class="mg-bar"><i></i></div><div class="mg-tag">Your ride, your price</div>';
@@ -11,7 +16,8 @@
   const hideSplash = () => splash.classList.add("done");
   if (document.readyState === "complete") setTimeout(hideSplash, reduced ? 0 : 350);
   else addEventListener("load", () => setTimeout(hideSplash, reduced ? 0 : 350));
-  setTimeout(hideSplash, 2500); // never trap the user behind splash
+  setTimeout(hideSplash, 900); // never trap the user behind splash
+  }
 
   // Top progress bar + page transition on internal navigation
   const bar = document.createElement("div"); bar.id = "mg-progress"; document.body.appendChild(bar);
